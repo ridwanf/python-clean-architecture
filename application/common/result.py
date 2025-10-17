@@ -6,6 +6,10 @@ from typing import Optional, Any, Self
 class ErrorCode(Enum):
     NOT_FOUND = "NOT_FOUND"
     VALIDATION_ERROR = "VALIDATION_ERROR"
+    BUSINESS_RULE_VIOLATION = "BUSINESS_RULE_VIOLATION"
+    UNAUTHORIZED = "UNAUTHORIZED"
+    CONFLICT = "CONFLICT"
+
 
 @dataclass(frozen=True)
 class Error:
@@ -25,6 +29,10 @@ class Error:
             code=ErrorCode.VALIDATION_ERROR,
             message=message,
         )
+    @classmethod
+    def business_rule_violation(cls, message: str) -> Self:
+        """Create a BUSINESS_RULE_VIOLATION error with the specified message."""
+        return cls(code=ErrorCode.BUSINESS_RULE_VIOLATION, message=message)
 
 @dataclass(frozen=True)
 class Result:
